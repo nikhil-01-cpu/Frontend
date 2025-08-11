@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .slider{
+            border: 2px solid black;
+            border-radius: 20px;
+
+        }
+        img{
+            height: 300px;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slider">
+        <img id="image" src="" alt="slider image">
+        <br>
+        <button onclick="prevImage()">Previous</button>
+        <button onclick="nextImage()">Next</button>
+    </div>
+    <script>
+        let images = [
+            "https://tse3.mm.bing.net/th/id/OIP.pX1HYV6yIomukm08Pz3MSwHaEo?pid=Api&P=0&h=220",
+            "https://tse1.mm.bing.net/th/id/OIP.xCsRHC9mSNbf7IYNE6b_ewHaJ4?pid=Api&P=0&h=220",
+            "https://tse3.mm.bing.net/th/id/OIP.daXISZUOpmgBeATc_OvulgHaHa?pid=Api&P=0&h=220",
+            "https://tse3.mm.bing.net/th/id/OIP.daXISZUOpmgBeATc_OvulgHaHa?pid=Api&P=0&h=220"
+    ];
+        let index = 0;
+        let imageElement = document.getElementById("image");
+
+        function showImage() {
+            imageElement.src = images[index];
+        }
+
+        function nextImage() {
+            index++;
+            if (index >= images.length) index= 0;
+            showImage();
+        }
+        function prevImage() {
+            index--;
+            if(index < 0) index=image.length-1;
+            showImage();
+        }
+        showImage();
+
+    </script>
+</body>
+
+</html>

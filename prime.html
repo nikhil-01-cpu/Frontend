@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>WELCOME TO THE SITE!</h1>
+    <script>
+       // function prime(num) {
+            //for (num = 0; num < 100; num++) {
+            //    if (num <= 1) {
+            //        return false;
+            //    }
+            //    if (num === 2) {
+            //        return true;
+            //    }
+            //    if (num % 2 === 0) {
+            //        return false;
+            //    }
+//
+            //}
+            //return true;
+
+       // }
+      //  console.log(prime(3));
+        //console.log(prime(7));
+        // Function to check if a number is prime
+function isPrime(num) {
+    if (num <= 1) return false;
+    if (num === 2) return true;
+    if (num % 2 === 0) return false;
+
+    for (let i = 3; i <= Math.sqrt(num); i += 2) {
+        if (num % i === 0) return false;
+    }
+
+    return true;
+}
+
+// Function to print all prime numbers up to 'limit'
+function printPrimes(limit) {
+    for (let i = 2; i <= 1000; i++) {
+        if (isPrime(i)) {
+            console.log(i);
+        }
+    }
+}
+
+// Example usage: print all primes up to 50
+printPrimes(1000);
+
+
+    </script>
+</body>
+
+</html>

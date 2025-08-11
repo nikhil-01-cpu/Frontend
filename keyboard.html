@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <body>
+        <input id="view" type="text" name="event" placeholder="keyup event">
+        <script>
+            let s = document.getElementById("view").addEventListener("keydown", () => {
+                console.log("key pressed")
+            })
+            let ju = document.getElementById("view").addEventListener("keyup", () => {
+                console.log("key released")
+            })
+            let bu =document.getElementById("view").addEventListener("keypress",(event)=>{
+                console.log(event.timeStamp)
+            })
+            let su=document.getElementById("view").addEventListener("keyup",(event) =>{
+                console.log(event.stopPropagation)
+            })
+        </script>
+    </body>
+</body>
+
+</html>

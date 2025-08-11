@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(37, 150, 190);
+        }
+        .calculator {
+            height: 50px;
+            width: 500px;
+            text-align: center;
+            justify-content: center;
+            margin: 100px;
+            margin-left: 310px;
+        }
+
+        form {
+            border: 2px solid gray;
+            padding: 50px 20px 10px 20px;
+            /* top, right, bottom, left */
+            border-radius: 50px;
+            margin-right: 120px;
+            margin-left: 120px;
+            margin-bottom: 50px;
+            background-color:rgb(22, 100, 103);
+        }
+
+        input {
+            height: 50px;
+            width: 210px;
+            border-radius: 20px;
+            text-align: right;
+        }
+
+        button {
+            height: 50px;
+            width: 50px;
+            border: 20px;
+            border: 2px solid black;
+            gap: 20px;
+            animation: forwards;
+            border-radius: 10px;
+            box-shadow: inset 1px 1px 5px rgba(0, 0, 0, 0.2);
+            box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            background-color: rgb(3, 67, 69);
+            
+
+        }
+
+        button:hover {
+            transform: scale(1.05);
+
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h2>CALCULATOR</h2><br><br>
+        <form onsubmit="return false;">
+            <input type="text" id="display" readonly />
+            <br /><br>
+            <button onclick="calculate('1')">1</button>
+            <button onclick="calculate('2')">2</button>
+            <button onclick="calculate('3')">3</button>
+            <button onclick="calculate('+')">+</button><br><br>
+            <button onclick="calculate('4')">4</button>
+            <button onclick="calculate('5')">5</button>
+            <button onclick="calculate('6')">6</button>
+            <button onclick="calculate('-')">-</button><br><br>
+            <button onclick="calculate('7')">7</button>
+            <button onclick="calculate('8')">8</button>
+            <button onclick="calculate('9')">9</button>
+            <button onclick="calculate('*')">*</button><br><br>
+            <button class="clear" onclick="clearDisplay()">clear</button>
+            <button onclick="calculate('0')">0</button>
+            <button onclick="calculate('/')">/</button>
+            <button id="result" onclick="calculateResult()">=</button><br><br>
+
+        </form>
+
+
+    </div>
+    <script>
+        const display = document.getElementById('display');
+
+        function calculate(val) {
+            display.value += val;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculateResult() {
+            try {
+            
+                let result = eval(display.value);
+                if (result === undefined) {
+                    result = '';
+                }
+                display.value = result;
+            } catch (e) {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+
+</html>

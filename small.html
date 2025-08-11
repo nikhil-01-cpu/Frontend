@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    img{
+        height: 300px;
+        width: 300px;
+    }
+</style>
+<body>
+    <div>
+        <img id="rem" src="https://getwallpapers.com/wallpaper/full/7/e/f/926120-most-popular-lord-krishna-wallpaper-2018-1779x2268-mobile.jpg">
+        <input type="radio" id="r1" name="change"><label for="r1">small</label>
+        <input type="radio" id="r2" name="change"><label for="r2">medium</label>
+        <input type="radio" id="r3" name="change"><label for="r3">large</label>
+    </div>
+    <script>
+        let dem=document.getElementById("rem")
+;       document.getElementById("r1").addEventListener("change",()=>{
+            if(document.getElementById("r1").checked){
+                dem.style.height="200px";
+                dem.style.width="200px";
+            }
+        })
+        document.getElementById("r2").addEventListener("change",()=>{
+            if(document.getElementById("r2").checked){
+                dem.style.height="400px";
+                dem.style.width="400px";
+            }
+        })
+        document.getElementById("r3").addEventListener("change",()=>{
+            if(document.getElementById("r3").checked){
+                dem.style.height="1000px";
+                dem.style.width="1000px";
+            }
+        })
+    </script>
+</body>
+</html>

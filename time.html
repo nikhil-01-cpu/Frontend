@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Countdown Timer</title>
+    <style>
+        form{
+            background-color: rgb(176, 153, 126);
+            width: 500px;
+            height: 190px;
+            text-align: center;
+            margin-top: 50px;
+            margin-left: 50px;
+            padding:100px;
+            padding-top: 100px;
+        }
+        button{
+            color: rgb(37, 150, 190);
+            border-radius: 40px;
+            animation: forwards;
+            
+        }
+        button:hover{
+            transform: scale(1.05);
+        }
+        #timer{
+            color: darkcyan;
+            font-size: 54px;
+        }
+    </style>
+</head>
+
+<body>
+    <form>
+        <input type="text" placeholder="Enter your name">
+        <div id="timer">10</div>
+        <div id="timer-up"></div>
+        <button class="button" id="start-btn">Click here to start :</button>
+        
+    </form>
+    </div>
+    <script>
+        let timerC1 = document.getElementById("timer");
+        let timeup = document.getElementById("timer-up");
+        let startBtn = document.getElementById("start-btn");
+
+        let countdown = 10;
+        let intervalID = null;
+
+        startBtn.addEventListener("click", () => {
+            if (intervalID !== null) return;
+            countdown = 10; // reset countdown every time start is clicked
+            timerC1.textContent = countdown;
+            timeup.textContent = "";
+            startBtn.disabled = true;
+
+            intervalID = setInterval(() => {
+                countdown--;
+                timerC1.textContent = countdown;
+
+                if (countdown === 0) {
+                    clearInterval(intervalID);
+                    intervalID = null;
+                    timerC1.textContent = "";
+                    timeup.textContent = "Time's up!";
+                    startBtn.disabled = false;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

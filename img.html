@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        text-align: center;
+    }
+    #login{
+        height: 400px;
+        width: 400px;
+        text-align: center;
+        background-size: contain;
+        background-position: center;
+        font-size: 24px;
+    }
+</style>
+<body>
+    <button id="login">login</button>
+    <script>
+        let img=document.getElementById("login")
+
+        img.addEventListener("click",()=>{
+            console.log("clicked");
+        });
+        img.style.backgroundImage='url("https://tse4.mm.bing.net/th/id/OIP.D3S1V4hwuNuqJW_GmK2tjgHaHa?pid=Api&P=0&h=220")';
+        img.addEventListener("mouseup",()=>{
+            img.style.backgroundImage='url("https://cdn.pixabay.com/photo/2024/05/16/12/35/hanuman-8765873_1280.jpg")';
+            img.style.backgroundSize='cover'
+        });
+        img.addEventListener("mouseout",()=>{
+            img.style.backgroundImage='url("https://tse4.mm.bing.net/th/id/OIP.sxb7PY8NSZsIMPGmfIRJpwHaKf?pid=Api&P=0&h=220")';
+            img.style.backgroundSize='cover'
+        });
+        img.addEventListener("mouseenter",()=>{
+            img.style.backgroundImage='url("https://wallpapers.com/images/hd/ferocious-lord-narasimha-ibee1r7wtpa3o0tx.jpg")';
+            img.style.backgroundSize='cover'
+        });
+        img.addEventListener("mouseup",()=>{
+            img.style.backgroundImage='url("https://hindutone.com/wp-content/uploads/2025/07/Mahavatar-Narsimha-Movie.jpg")';
+            img.style.backgroundSize='cover'
+        });
+
+    </script>
+</body>
+</html>

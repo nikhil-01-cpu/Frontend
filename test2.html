@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form>
+        <button id="start-btn">Click here</button>
+        <div id="time">10</div>
+        <div id="time-up"></div>
+    </form>
+    <script>
+        let timer = document.getElementById("start-btn");
+        let s2 = document.getElementById("time");
+        let c1= document.getElementById("time-up");
+
+        let countdown = 10;
+        let intervalID = null;
+        timer.addEventListener("click",(event)=>{
+            event.preventDefault();
+            if(intervalID!==null)return;
+                countdown=10;
+                s2.textContent=countdown;
+                c1.textContent="";
+                c1.style.color="red";
+                timer.disabled=true;
+
+            intervalID=setInterval(()=>{
+                countdown--;
+                s2.textContent=countdown;
+                timer.disabled=true;
+                if(countdown===0){
+                    clearInterval(intervalID);
+                    intervalID=null;
+                    s2.textContent="";
+                    c1.textContent="time is over";
+                    cl.style.color="red";
+                    timer.disabled=false;
+                }
+                
+            },1000);
+        });
+    </script>
+</body>
+
+</html>

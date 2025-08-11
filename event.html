@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    h1{
+        text-align: center;
+    }
+    #login{
+        height: 100px;
+        width: 100px;
+        border: 2px solid black;
+        background-color: aquamarine;
+        margin: auto;
+    }
+</style>
+<body>
+    <h1>hello</h1>
+    <button id="login">login</button>
+    <script>
+       let re=document.getElementById("login")
+
+       re.addEventListener("click",() =>{
+        console.log("clicked");
+       });
+       re.innerText="the use clicked";
+       re.addEventListener("double clicked",()=>{
+        console.log("double clicked ⚡");
+       })
+       re.addEventListener("mouseout",()=>{
+        re.style.backgroundColor="purple";
+       })
+       re.addEventListener("mouseup",() =>{
+        re.style.border="10px dotted red";
+       })
+    </script>
+</body>
+</html>

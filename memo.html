@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        text-align: center;
+        background-color: rgb(37, 150, 190);
+    }
+
+    input {
+        height: 30px;
+        width: 200px;
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    img {
+        height: 200px;
+        width: 200px;
+    }
+
+    p {
+        font-size: 54px;
+        color: black;
+    }
+</style>
+
+<body>
+    <div class="time-container">
+        <input type="text" class="user-input" id="defuse" placeholder="type defuse and enter">
+    </div>
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/6104/6104690.png">
+        <p class="timer-display" id="timer">10</p>
+    </div><br>
+
+
+    <script>
+        //    let timerE1=document.getElementById("timer");
+        //    let defuseE1=document.getElementById("defuse");
+        //    let countdown=10;
+        //    let intervalID = setInterval(()=>{
+        //        countdown=countdown-1;
+        //        timerE1.textContent=countdown;
+        //        if(countdown === 0){
+        //            timerE1.textContent="Boom💣💣";
+        //            timerE1.style.color="red";
+        //            clearInterval(intervalID);
+        //        }
+        //    },1000);
+        //    defuseE1.addEventListener("keydown",(e)=>{
+        //        let bombDefuseText = defuseE1.value;
+        //        if(e.key === 'Enter' && bombDefuseText === 'defuse' && countdown !==0){
+        //            timerE1.textContent='jai shree ram🕉️🕉️';
+        //            clearInterval(intervalID);
+        //        }elseif(e.key === 'Enter' && Boom === ' '!=='defuse'&& coundown ==0)
+        //        {
+        //            timerE1.textContent='Boom💣💣';
+        //            clearInterval(intervalID);
+        //        }
+        //    });
+        //
+
+
+      let timerE1 = document.getElementById("timer");
+let defuseE1 = document.getElementById("defuse");
+let countdown = 10;
+
+let intervalID = setInterval(() => {
+    countdown = countdown - 1;
+    timerE1.textContent = countdown;
+    if (countdown === 0) {
+        timerE1.textContent = "Boom💣💣";
+        timerE1.style.color = "red";
+        defuseE1.disabled = true;  // disable input after explosion
+        clearInterval(intervalID);
+    }
+}, 1000);
+
+defuseE1.addEventListener("keydown", (e) => {
+    if (e.key === 'Enter' && countdown !== 0) {
+        let bombDefuseText = defuseE1.value.trim();
+        
+        if (bombDefuseText === 'defuse') {
+            timerE1.textContent = 'jai shree ram🕉️🕉️';
+            timerE1.style.color = "green";
+            clearInterval(intervalID);
+            defuseE1.disabled = true;  // disable input after defusal
+        } else {
+            // Wrong text entered, bomb explodes immediately
+            timerE1.textContent = "Boom💣💣";
+            timerE1.style.color = "red";
+            clearInterval(intervalID);
+            defuseE1.disabled = true;  // disable input after explosion
+        }
+    }
+});
+
+    </script>
+
+
+
+</body>
+
+</html>

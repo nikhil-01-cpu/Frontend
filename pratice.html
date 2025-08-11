@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p class="nikhil">paragraph-1</p>
+    <p class="nikhil">paragraph-2</p>
+    <p class="nikhil">paragraph-3</p>
+    <p class="nikhil">paragraph-4</p>
+    <p class="nikhil">paragraph-5</p>
+    <script>
+        let f4 = document.querySelectorAll(".nikhil")
+        for (let i = 0; i < f4.length; i++) {
+            console.log(f4[i].innerText);
+        }
+        f4[0].innerText = "click me !"
+        f4[0].style.color = "pink";
+        f4[0].style.backgroundColor = "black";
+        f4[1].innerText = "para-1"
+        f4[1].style.color ="red";
+        f4[1].style.backgroundColor="gray";
+        f4[2].innerText = "para-4"
+        f4[2].style.color ="gold";
+        f4[2].style.backgroundColor="brown";
+        f4[3].innerText = "para-9"
+        f4[3].style.color ="green";
+        f4[3].style.backgroundColor="red";
+        
+
+    </script>
+</body>
+
+</html>
